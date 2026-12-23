@@ -20,6 +20,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {og && <meta property="og:image" content={og} />}
+    {Astro.site && <link rel="canonical" href={new URL(base, Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1626e2" />
     <link rel="icon" href={`${base}icon.png`} />

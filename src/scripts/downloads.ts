@@ -17,6 +17,7 @@ try {
   const reply = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
   if (reply.status === 404) {
     document.querySelector<HTMLElement>("#unreleased")!.hidden = false;
+    if (main) main.textContent = "How to get it"; // nothing to download yet
   } else if (reply.ok) {
     const release: { tag_name: string; assets: { name: string; size: number; browser_download_url: string }[] } = await reply.json();
     for (const button of buttons) {
