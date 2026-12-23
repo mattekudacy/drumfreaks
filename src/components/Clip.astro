@@ -1,0 +1,22 @@
+---
+// A silent, looping recording of the game. It plays while it is on screen.
+interface Props { src: string; poster: string; label: string }
+const { src, poster, label } = Astro.props;
+---
+<figure class="clip">
+  <video src={src} poster={poster} width="1280" height="720" muted loop playsinline preload="none" aria-label={label}></video>
+  <button type="button" aria-label={`Play the recording: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+</figure>
+<style>
+  figure{position:relative;margin:0;border:8px solid var(--ink);background:var(--ink)}
+  video{width:100%;aspect-ratio:16/9}
+  button{position:absolute;right:0;bottom:0;width:48px;height:48px;display:grid;place-items:center;border:0;background:var(--ink);color:#fff;cursor:inherit}
+  button:hover{background:var(--orange)}
+  button:focus-visible{outline-color:var(--orange)}
+  svg{width:24px;fill:currentColor}
+  .pause,.playing .play{display:none}
+  .playing .pause{display:block}
+</style>
+<script>
+  import "../scripts/clips";
+</script>

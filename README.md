@@ -20,6 +20,8 @@ It also works on Cloudflare Pages: build command `npm run build`, output directo
 - Downloads, file names and the trailer: `src/site.ts`
 - Your own gameplay video: put it in `public/media/` and name it in `src/site.ts`
 - Text: `src/pages/index.astro`
+- The three looping recordings: `public/media/{practice,songs,results}.mp4`, each with a `.webp` still
+- The drumstick cursor: `src/styles/site.css`; its fairy dust: `src/scripts/dust.ts`
 - The playable board: `src/scripts/board.ts`
 
 The page asks GitHub for the latest release of the game when it opens, so a new release

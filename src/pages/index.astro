@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
 import Board from "../components/Board.astro";
+import Clip from "../components/Clip.astro";
 import { DOWNLOADS, RELEASES, REPO, TRAILER } from "../site";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -54,28 +55,28 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
 
       <section class="trailer" id="trailer">
         <div class="wrap">
-          <h2>See it in 27 seconds</h2>
+          <h2>See it in 36 seconds</h2>
           <video controls playsinline preload="none" width="1280" height="720" poster={`${base}${TRAILER.poster}`} src={`${base}${TRAILER.video}`} aria-label="DrumFreaks trailer: gameplay, practice mode, song list and results"></video>
         </div>
       </section>
 
       <section class="features" id="features">
         <article class="wrap">
-          <img src={media("results.webp")} width="1440" height="810" loading="lazy" alt="Results screen: rank A, 92.4% accuracy, a chart of early and late hits, and a score for each drum" />
+          <Clip src={media("results.mp4")} poster={media("results.webp")} label="the results screen counting up the score, stamping an S rank, then filling in timing and accuracy for each drum" />
           <div>
             <h2>Find out if you rush or drag</h2>
             <p>After every song you see how early or late you were, drum by drum, and which bars went wrong. Timing is measured against your sound card, so a long song doesn’t drift.</p>
           </div>
         </article>
         <article class="wrap flip">
-          <img src={media("practice.webp")} width="1280" height="720" loading="lazy" alt="The pause menu, with keys for speed, loop start and end, and the speed trainer" />
+          <Clip src={media("practice.mp4")} poster={media("practice.webp")} label="practice mode, looping one bar and slowing it to 70 percent" />
           <div>
             <h2>Loop the hard part</h2>
             <p>Slow a song to half speed without changing its pitch and repeat the bars you keep missing. The speed trainer brings the tempo back up as you play them cleanly.</p>
           </div>
         </article>
         <article class="wrap">
-          <img src={media("songs.webp")} width="1440" height="810" loading="lazy" alt="Song select: album art, three difficulties and a list of songs with levels" />
+          <Clip src={media("songs.mp4")} poster={media("songs.webp")} label="the song list, browsed with the drumstick, searched, and a song started" />
           <div>
             <h2>Bring your own songs</h2>
             <p>It opens DTXMania charts, MIDI files and Guitar Pro 3 to 5 files. You can also search a community library of fan-made charts without leaving the game. Download only what you have the right to use.</p>
@@ -133,6 +134,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
     </footer>
     <script>
       import "../scripts/downloads";
+      import "../scripts/dust";
     </script>
   </body>
 </html>
@@ -154,8 +156,8 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   .trailer video{width:100%;aspect-ratio:16/9;margin-top:32px;background:#000;border:8px solid #fff}
   .features{background:#fff;color:var(--ink);padding-block:40px 64px}
   article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:52px}
-  article img{border:8px solid var(--ink);box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
-  .flip img{order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
+  article :global(.clip){box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
+  .flip :global(.clip){order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
   .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
   article p{margin-top:20px;max-width:44ch}
   .setup{padding-block:76px}
@@ -170,7 +172,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   .download img{width:125%;max-width:none;align-self:end}
   ul{list-style:none;margin:30px 0 0;padding:0;border-top:4px solid var(--ink)}
   li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:4px solid var(--ink)}
-  summary{cursor:pointer;padding-block:6px;text-decoration:underline;text-underline-offset:3px}
+  summary{padding-block:6px;text-decoration:underline;text-underline-offset:3px}
   details p{padding-bottom:6px;max-width:46ch}
   li .btn{flex:none}
   .notice{background:var(--ink);color:#fff;padding:16px 22px;margin-top:22px}
@@ -183,9 +185,9 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
     .hero .wrap,article,.flip,dl,.download .wrap{grid-template-columns:minmax(0,1fr)}
     .hero .wrap{gap:36px;padding-block:36px 48px}
     article{gap:36px;padding-block:32px}
-    .flip img{order:0}
-    article img{box-shadow:10px 10px 0 var(--orange)}
-    .flip img{box-shadow:-10px 10px 0 var(--yellow)}
+    .flip :global(.clip){order:0}
+    article :global(.clip){box-shadow:10px 10px 0 var(--orange)}
+    .flip :global(.clip){box-shadow:-10px 10px 0 var(--yellow)}
     .download .wrap>div{padding-bottom:0}
     .download img{width:min(100%,460px);margin-inline:auto}
   }
