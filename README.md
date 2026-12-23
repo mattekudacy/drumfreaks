@@ -10,10 +10,10 @@ npm run build    # writes dist/
 
 ## Put it online
 
-Cloudflare Pages: connect this repository and choose the Astro preset. Build command
-`npm run build`, output directory `dist`. Every push to `main` then deploys.
-With your own domain, add an environment variable `SITE`, such as `https://example.com`,
-so shared links show the right picture.
+Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+The repository's Settings > Pages > Source must be GitHub Actions.
+
+It also works on Cloudflare Pages: build command `npm run build`, output directory `dist`.
 
 ## Change things
 
