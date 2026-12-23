@@ -1,0 +1,26 @@
+@font-face{font-family:Kanit;font-weight:900;font-style:italic;font-display:swap;src:url(../fonts/kanit.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-600.woff2) format("woff2")}
+:root{--cobalt:#1626e2;--navy:#0a0e5c;--night:#05061c;--ink:#0d1160;--orange:#ff5418;--yellow:#ffd200;--pale:#dfe5ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--navy);color:#fff;font:600 1.1875rem/1.5 Barlow,"Arial Narrow",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Kanit,Impact,sans-serif;font-weight:900;font-style:italic;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.6vw,5rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.7rem)}
+h3{font-size:1.6rem}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+.yellow :focus-visible{outline-color:var(--ink)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+/* The game's slanted button */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 38px 12px;border:0;background:var(--yellow);color:var(--ink);font:italic 900 1.35rem/1.1 Kanit,Impact,sans-serif;text-decoration:none;text-align:center;cursor:pointer;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+.btn:hover{background:#fff}
+.btn:focus-visible{outline:0;background:#fff;box-shadow:inset 0 0 0 5px var(--orange)}
+.btn.small{min-height:46px;font-size:1.05rem;padding:6px 28px 8px}
+.btn.white{background:#fff}.btn.white:hover{background:var(--yellow)}
+/* The game's fan of stage lights */
+.lights{position:relative;isolation:isolate;overflow:clip;background:var(--cobalt)}
+.lights::before{content:"";position:absolute;z-index:-1;left:50%;top:62%;width:max(230vw,2400px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 6deg,#0e1480 0 10deg,#1626e2 10deg 23deg,#2c74ff 23deg 28deg,#1626e2 28deg 41deg,#0e1480 41deg 54deg,#1626e2 54deg 90deg)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

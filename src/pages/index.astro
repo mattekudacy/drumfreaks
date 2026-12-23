@@ -1,0 +1,196 @@
+---
+import "../styles/site.css";
+import Board from "../components/Board.astro";
+import { DOWNLOADS, RELEASES, REPO, TRAILER } from "../site";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const media = (name: string) => `${base}media/${name}`;
+const title = "DrumFreaks: a rhythm game for electronic drums";
+const description =
+  "Play songs on your own electronic drum kit, arcade style. DrumFreaks is a free rhythm game for Windows, macOS and Linux. No kit? Use your keyboard.";
+const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1626e2" />
+    <link rel="icon" href={`${base}icon.png`} />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="#top"><img src={media("logo.webp")} width="1000" height="198" alt="DrumFreaks" /></a>
+        <nav aria-label="Main">
+          <a class="plain" href="#trailer">Trailer</a>
+          <a class="plain" href="#features">Features</a>
+          <a class="btn small" href="#download">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero lights">
+        <div class="wrap">
+          <div>
+            <h1>Play your drum kit like an arcade machine</h1>
+            <p>Notes fall, you hit the real pads, and the game scores your timing. DrumFreaks is a free rhythm game for electronic drums.</p>
+            <div class="go">
+              <a class="btn" id="get" href="#download">Download</a>
+              <span>Free for Windows, macOS and Linux</span>
+            </div>
+          </div>
+          <Board />
+        </div>
+      </section>
+
+      <section class="trailer" id="trailer">
+        <div class="wrap">
+          <h2>See it in 27 seconds</h2>
+          <video controls playsinline preload="none" width="1280" height="720" poster={`${base}${TRAILER.poster}`} src={`${base}${TRAILER.video}`} aria-label="DrumFreaks trailer: gameplay, practice mode, song list and results"></video>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <article class="wrap">
+          <img src={media("results.webp")} width="1440" height="810" loading="lazy" alt="Results screen: rank A, 92.4% accuracy, a chart of early and late hits, and a score for each drum" />
+          <div>
+            <h2>Find out if you rush or drag</h2>
+            <p>After every song you see how early or late you were, drum by drum, and which bars went wrong. Timing is measured against your sound card, so a long song doesn’t drift.</p>
+          </div>
+        </article>
+        <article class="wrap flip">
+          <img src={media("practice.webp")} width="1280" height="720" loading="lazy" alt="The pause menu, with keys for speed, loop start and end, and the speed trainer" />
+          <div>
+            <h2>Loop the hard part</h2>
+            <p>Slow a song to half speed without changing its pitch and repeat the bars you keep missing. The speed trainer brings the tempo back up as you play them cleanly.</p>
+          </div>
+        </article>
+        <article class="wrap">
+          <img src={media("songs.webp")} width="1440" height="810" loading="lazy" alt="Song select: album art, three difficulties and a list of songs with levels" />
+          <div>
+            <h2>Bring your own songs</h2>
+            <p>It opens DTXMania charts, MIDI files and Guitar Pro 3 to 5 files. You can also search a community library of fan-made charts without leaving the game. Download only what you have the right to use.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="setup lights">
+        <div class="wrap">
+          <h2>What you need</h2>
+          <dl>
+            <div><dt>An electronic kit</dt><dd>Any kit that sends MIDI to your computer. It was built around a Roland TD-17. With another kit, hit each pad once and the game learns it.</dd></div>
+            <div><dt>Or just a keyboard</dt><dd>Every drum has a key, and the game plays the drum sounds for you.</dd></div>
+            <div><dt>A minute to calibrate</dt><dd>Hit any pad along with a click and the game cancels out the delay in your setup.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="download yellow" id="download">
+        <div class="wrap">
+          <div>
+            <h2>Download DrumFreaks</h2>
+            <p id="unreleased" class="notice" hidden>The first installers aren’t out yet. To play today, <a href={`https://github.com/${REPO}#install`}>install it with uv</a>.</p>
+            <ul>
+              {DOWNLOADS.map((d) => (
+                <li>
+                  <div>
+                    <h3>{d.name}</h3>
+                    <p>{d.needs}<span class="size"></span></p>
+                    <details>
+                      <summary>Opening it the first time</summary>
+                      <p>{d.steps}</p>
+                    </details>
+                  </div>
+                  <a class="btn white" data-file={d.file} href={RELEASES} aria-label={`Download for ${d.name}`}>Download</a>
+                </li>
+              ))}
+            </ul>
+            <p class="fine"><span id="version"></span>The installers aren’t signed yet, so Windows and macOS ask you to confirm the first time. Songs that come with a video also need <a href="https://ffmpeg.org/download.html">FFmpeg</a>.</p>
+          </div>
+          <img src={media("mascot.webp")} width="1002" height="920" loading="lazy" alt="The DrumFreaks drummer, sticks in the air" />
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>DrumFreaks is a fan-made game inspired by DrumMania and DTXMania. It isn’t affiliated with Konami, Roland or the DTXMania project.</p>
+        <nav aria-label="Project">
+          <a href={`https://github.com/${REPO}`}>Source code</a>
+          <a href={`https://github.com/${REPO}/issues`}>Report a problem</a>
+          <a href={RELEASES}>All versions</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/downloads";
+    </script>
+  </body>
+</html>
+<style>
+  header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:5px solid var(--orange)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  header img{width:190px}
+  header nav{display:flex;align-items:center;gap:26px}
+  .plain{text-decoration:none;padding:10px 0}
+  .plain:hover{color:var(--yellow)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:52px 64px}
+  .hero h1{-webkit-text-stroke:.13em #0a0c46;paint-order:stroke fill}
+  .hero p{margin-top:24px;font-size:1.4rem;line-height:1.4;max-width:34ch}
+  .hero :global(.foot p){margin:0;font-size:1rem;max-width:none}
+  .hero :global(#verdict){margin:0}
+  .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+  .hero .go .btn{min-height:68px;font-size:1.6rem;padding-inline:46px}
+  .trailer{background:var(--night);padding-block:72px 84px}
+  .trailer video{width:100%;aspect-ratio:16/9;margin-top:32px;background:#000;border:8px solid #fff}
+  .features{background:#fff;color:var(--ink);padding-block:40px 64px}
+  article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:52px}
+  article img{border:8px solid var(--ink);box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
+  .flip img{order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
+  .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  article p{margin-top:20px;max-width:44ch}
+  .setup{padding-block:76px}
+  dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:36px 0 0}
+  dl div{background:var(--navy);border-top:8px solid var(--yellow);padding:22px 26px 28px}
+  dt{font:italic 900 1.6rem/1.1 Kanit,Impact,sans-serif}
+  dd{margin:12px 0 0;color:var(--pale)}
+  .download{background:var(--yellow);color:var(--ink);overflow:clip}
+  .download:has(#unreleased:not([hidden])) li .btn{display:none}
+  .download .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+  .download .wrap>div{padding-block:76px}
+  .download img{width:125%;max-width:none;align-self:end}
+  ul{list-style:none;margin:30px 0 0;padding:0;border-top:4px solid var(--ink)}
+  li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:4px solid var(--ink)}
+  summary{cursor:pointer;padding-block:6px;text-decoration:underline;text-underline-offset:3px}
+  details p{padding-bottom:6px;max-width:46ch}
+  li .btn{flex:none}
+  .notice{background:var(--ink);color:#fff;padding:16px 22px;margin-top:22px}
+  .fine{margin-top:22px;font-size:1.0625rem}
+  footer{background:var(--navy);padding-block:40px;color:var(--pale)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+  footer a{padding-block:8px}
+  @media(max-width:900px){
+    .hero .wrap,article,.flip,dl,.download .wrap{grid-template-columns:minmax(0,1fr)}
+    .hero .wrap{gap:36px;padding-block:36px 48px}
+    article{gap:36px;padding-block:32px}
+    .flip img{order:0}
+    article img{box-shadow:10px 10px 0 var(--orange)}
+    .flip img{box-shadow:-10px 10px 0 var(--yellow)}
+    .download .wrap>div{padding-bottom:0}
+    .download img{width:min(100%,460px);margin-inline:auto}
+  }
+  @media(max-width:600px){
+    header img{width:138px}
+    .plain{display:none}
+    li{flex-direction:column;align-items:stretch;gap:10px}
+  }
+</style>
