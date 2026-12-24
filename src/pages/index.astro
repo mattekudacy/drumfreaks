@@ -25,6 +25,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1626e2" />
     <link rel="icon" href={`${base}icon.png`} />
+    <noscript><style is:inline>.board,.clip button{display:none!important}</style></noscript>
   </head>
   <body>
     <header>
@@ -141,12 +142,13 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
 <style>
   header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:5px solid var(--orange)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+  header .wrap>a{display:flex;align-items:center;min-height:48px}
   header img{width:190px}
   header nav{display:flex;align-items:center;gap:26px}
   .plain{text-decoration:none;padding:10px 0}
   .plain:hover{color:var(--yellow)}
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:52px 64px}
-  .hero h1{-webkit-text-stroke:.13em #0a0c46;paint-order:stroke fill}
+  .hero h1{-webkit-text-stroke:.13em var(--outline);paint-order:stroke fill}
   .hero p{margin-top:24px;font-size:1.4rem;line-height:1.4;max-width:34ch}
   .hero :global(.foot p){margin:0;font-size:1rem;max-width:none}
   .hero :global(#verdict){margin:0}
@@ -172,7 +174,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   .download img{width:125%;max-width:none;align-self:end}
   ul{list-style:none;margin:30px 0 0;padding:0;border-top:4px solid var(--ink)}
   li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:4px solid var(--ink)}
-  summary{padding-block:6px;text-decoration:underline;text-underline-offset:3px}
+  summary{padding-block:9px;text-decoration:underline;text-underline-offset:3px}
   details p{padding-bottom:6px;max-width:46ch}
   li .btn{flex:none}
   .notice{background:var(--ink);color:#fff;padding:16px 22px;margin-top:22px}

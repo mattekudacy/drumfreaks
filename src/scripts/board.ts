@@ -15,6 +15,7 @@ const BARS = 8;
 const FALL = 1.5; // seconds from the top to the line
 const PERFECT = 0.05;
 const GOOD = 0.1;
+const NIGHT = "#05061c", OUTLINE = "#0a0c46", YELLOW = "#ffd200", INK = "#0d1160"; // as in site.css
 const W = 560, H = 620, LINE = 470;
 
 type Note = { t: number; lane: number; done: boolean };
@@ -42,6 +43,7 @@ function makeNotes(): Note[] {
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const board = $("board"), canvas = $<HTMLCanvasElement>("highway"), veil = $("veil");
 const verdict = $("verdict"), startButton = $<HTMLButtonElement>("start");
+const demoButton = $<HTMLButtonElement>("demo");
 const midiButton = $<HTMLButtonElement>("midi"), how = $("how");
 const g = canvas.getContext("2d")!;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,7 +55,10 @@ let combo = 0, errors: number[] = [];
 let pops: Pop[] = [];
 const flash = LANES.map(() => -9);
 const length = (BARS * 4 + 2) * BEAT;
-const songTime = (at = performance.now()) => (at - zero) / 1000;
+let demo = !calm; // the board plays itself until someone pauses it or plays
+let frozen: number | null = null; // the song time a paused demo is stopped at
+let ended = -9e9; // when the last round finished, in page time
+const songTime = (at = performance.now()) => frozen ?? (at - zero) / 1000;
 
 // ---- sound: the same simple recipes as the game's own drum sounds ----
 let audio: AudioContext | null = null;
@@ -122,9 +127,11 @@ async function start() {
   combo = 0;
   errors = [];
   pops = [];
+  frozen = null;
   zero = performance.now() + 4 * BEAT * 1000 + 120;
   schedule();
   playing = true;
+  demoButton.hidden = true;
   veil.hidden = true;
   canvas.tabIndex = -1;
   canvas.focus({ preventScroll: true });
@@ -143,9 +150,26 @@ function stop(finished: boolean) {
     startButton.textContent = "Play again";
   }
   veil.hidden = false;
-  notes = makeNotes();
+  if (finished) {
+    ended = performance.now();
+    if (document.activeElement === canvas) startButton.focus({ preventScroll: true });
+  }
   combo = 0;
+  rest();
+}
+/** The board between rounds: the demo from its start, or a still picture of it. */
+function rest() {
+  notes = makeNotes();
+  pops = [];
+  demoButton.hidden = false;
+  frozen = demo ? null : 2.2 * BEAT;
   zero = performance.now() + 1000;
+  showDemo();
+  wake();
+}
+function showDemo() {
+  demoButton.classList.toggle("playing", demo);
+  demoButton.setAttribute("aria-label", demo ? "Pause the demo" : "Play the demo");
 }
 function hit(lane: number, at: number) {
   flash[lane] = performance.now() / 1000;
@@ -164,14 +188,14 @@ function hit(lane: number, at: number) {
 }
 function judge(lane: number, perfect: boolean) {
   pops = pops.filter((p) => p.lane !== lane);
-  pops.push({ lane, text: perfect ? "Perfect" : "Good", color: perfect ? "#ffd200" : "#5cf08a", at: performance.now() / 1000 });
+  pops.push({ lane, text: perfect ? "Perfect" : "Good", color: perfect ? YELLOW : "#5cf08a", at: performance.now() / 1000 });
 }
 
 // ---- drawing ----
 const x0 = 10, laneW = (W - 20) / LANES.length;
 function draw() {
   const now = performance.now() / 1000, t = songTime();
-  g.fillStyle = "#05061c";
+  g.fillStyle = NIGHT;
   g.fillRect(0, 0, W, H);
   LANES.forEach((lane, i) => {
     const x = x0 + i * laneW, glow = Math.max(0, 1 - (now - flash[i]) / 0.2);
@@ -205,8 +229,8 @@ function draw() {
     g.fillStyle = "#ffffffcc";
     g.fillRect(x, y - h / 2, laneW - 6, 4);
   }
-  g.fillStyle = "#ffd200";
-  g.shadowColor = "#ffd200";
+  g.fillStyle = YELLOW;
+  g.shadowColor = YELLOW;
   g.shadowBlur = 22;
   g.fillRect(x0, LINE - 4, W - 20, 8);
   g.shadowBlur = 0;
@@ -215,13 +239,13 @@ function draw() {
   const say = (text: string, x: number, y: number, size: number, color: string) => {
     g.font = `italic 900 ${size}px Kanit, Impact, sans-serif`;
     g.lineWidth = size / 4;
-    g.strokeStyle = "#0a0c46";
+    g.strokeStyle = OUTLINE;
     g.strokeText(text, x, y);
     g.fillStyle = color;
     g.fillText(text, x, y);
   };
   if (playing && t < 0) say(String(Math.min(4, 5 - Math.ceil(-t / BEAT))), W / 2, 250, 130, "#fff");
-  if (playing && combo > 4) say(String(combo), W / 2, 130, 84, "#fff"), say("Combo", W / 2, 166, 26, "#ffd200");
+  if (playing && combo > 4) say(String(combo), W / 2, 130, 84, "#fff"), say("Combo", W / 2, 166, 26, YELLOW);
   LANES.forEach((lane, i) => {
     const x = x0 + (i + 0.5) * laneW, y = 546, glow = Math.max(0, 1 - (now - flash[i]) / 0.2);
     g.beginPath();
@@ -237,7 +261,7 @@ function draw() {
     g.strokeStyle = lane.color;
     g.stroke();
     g.font = `600 ${lane.label.length > 1 ? 21 : 27}px Barlow, sans-serif`;
-    g.fillStyle = glow > 0.5 ? "#0d1160" : "#fff";
+    g.fillStyle = glow > 0.5 ? INK : "#fff";
     g.fillText(lane.label, x, y + 8);
   });
   pops = pops.filter((p) => now - p.at < 0.45);
@@ -249,13 +273,15 @@ function tick() {
   if (playing) {
     for (const n of notes) if (!n.done && t - n.t > GOOD) (n.done = true), (combo = 0);
     if (t > length) stop(true);
+  } else if (frozen !== null) {
+    for (const n of notes) if (n.t <= t) n.done = true;
   } else {
     // Before anyone plays, the board plays itself, without sound.
     for (const n of notes) if (!n.done && t >= n.t) (n.done = true), (flash[n.lane] = performance.now() / 1000), judge(n.lane, true);
     if (t > length) (notes = makeNotes()), (zero = performance.now() + 1000);
   }
   draw();
-  if (visible && (playing || !calm)) wake();
+  if (visible && (playing || demo)) wake();
 }
 function wake() {
   if (!frame) frame = requestAnimationFrame(tick);
@@ -263,6 +289,20 @@ function wake() {
 
 // ---- input ----
 startButton.addEventListener("click", () => void start());
+demoButton.addEventListener("click", () => {
+  const t = songTime();
+  demo = !demo;
+  frozen = demo ? null : t;
+  zero = performance.now() - t * 1000;
+  showDemo();
+  wake();
+});
+// Focus moves to "Play again" when a round ends. Someone still drumming on the
+// space bar must not press it, so drum keys do nothing for a moment.
+for (const type of ["keydown", "keyup"] as const)
+  addEventListener(type, (e) => {
+    if (!playing && performance.now() - ended < 1500 && LANES.some((l) => l.key === e.code)) e.preventDefault();
+  }, true);
 addEventListener("keydown", (e) => {
   if (!playing || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === "Escape") {
@@ -312,4 +352,4 @@ if ("requestMIDIAccess" in navigator) {
   });
 }
 document.fonts.ready.then(draw);
-wake();
+rest();

@@ -7,20 +7,22 @@
     <p id="verdict" role="status" hidden></p>
     <button class="btn" id="start" type="button">Play a few bars</button>
   </div>
+  <button class="toggle" id="demo" type="button" aria-label="Pause the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
   <div class="foot">
     <p id="how">Keys: <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>Space</kbd> <kbd>K</kbd> <kbd>L</kbd>, or tap the pads. Sound on.</p>
     <button id="midi" type="button" hidden>Use my drum kit</button>
   </div>
 </div>
 <style>
-  .board{position:relative;width:min(100%,560px);margin-inline:auto;background:var(--night);border:6px solid #1d2be8;outline:4px solid #54b2ff;box-shadow:0 0 60px #2c74ff}
+  .board{position:relative;width:min(100%,560px);margin-inline:auto;background:var(--night);border:6px solid var(--frame);outline:4px solid var(--edge);box-shadow:0 0 60px var(--sky)}
   canvas{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
   .veil{position:absolute;inset:0 0 auto;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;pointer-events:none}
+  #demo{position:absolute;top:0;right:0}
   .veil[hidden]{display:none}
   .veil .btn{pointer-events:auto}
   #verdict{background:#fff;color:var(--ink);padding:14px 22px;font-size:1.25rem;line-height:1.3;max-width:24ch}
   .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;background:var(--navy);font-size:1rem;min-height:68px}
-  kbd{font:inherit;background:#fff;color:var(--ink);padding:1px 8px 2px;border-radius:4px;box-shadow:0 3px 0 #a9b6ff}
+  kbd{font:inherit;background:#fff;color:var(--ink);padding:1px 8px 2px;border-radius:4px;box-shadow:0 3px 0 var(--key-edge)}
   #midi{font:inherit;min-height:44px;color:#fff;background:none;border:2px solid var(--yellow);padding:4px 16px}
   #midi:hover{background:var(--yellow);color:var(--ink)}
 </style>
