@@ -21,6 +21,7 @@ It also works on Cloudflare Pages: build command `npm run build`, output directo
 - Your own gameplay video: put it in `public/media/` and name it in `src/site.ts`
 - Text: `src/pages/index.astro`
 - The three looping recordings: `public/media/{practice,songs,results}.mp4`, each with a `.webp` still
+- The chart editor picture: `public/media/editor.webp`, a screenshot of the game
 - The drumstick cursor: `src/styles/site.css`; its fairy dust: `src/scripts/dust.ts`
 - The playable board: `src/scripts/board.ts`
 

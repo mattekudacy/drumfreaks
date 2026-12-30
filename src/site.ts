@@ -17,7 +17,7 @@ export const DOWNLOADS = [
   {
     id: "mac-arm",
     name: "Mac with Apple silicon",
-    needs: "M1 or newer",
+    needs: "M1 or newer, not yet tried on a real Mac",
     file: "DrumFreaks-macos-arm64.dmg",
     steps: "Drag it to Applications and open it. If macOS blocks it, go to System Settings, Privacy & Security, and choose Open Anyway.",
   },
@@ -26,7 +26,7 @@ export const DOWNLOADS = [
     name: "Mac with Intel",
     needs: "Intel processor",
     file: "DrumFreaks-macos-x64.dmg",
-    steps: "Same steps as Apple silicon: Applications, open, then Open Anyway if macOS blocks it.",
+    steps: "Drag it to Applications and open it. If macOS blocks it, go to System Settings, Privacy & Security, and choose Open Anyway.",
   },
   {
     id: "linux",
