@@ -73,14 +73,24 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
           <Clip src={media("practice.mp4")} poster={media("practice.webp")} label="practice mode, looping one bar and slowing it to 70 percent" />
           <div>
             <h2>Loop the hard part</h2>
-            <p>Slow a song to half speed without changing its pitch and repeat the bars you keep missing. The speed trainer brings the tempo back up as you play them cleanly.</p>
+            <p>Slow a song to half speed without changing its pitch and repeat the bars you keep missing. The speed trainer brings the tempo back up as you play them cleanly. Wait mode stops the music until you hit the note you missed.</p>
+            <p>Your best full run is kept: play the song again to see how far ahead of it or behind it you are, or watch it back.</p>
           </div>
         </article>
         <article class="wrap">
           <Clip src={media("songs.mp4")} poster={media("songs.webp")} label="the song list, browsed with the drumstick, searched, and a song started" />
           <div>
             <h2>Bring your own songs</h2>
-            <p>It opens DTXMania charts, MIDI files and Guitar Pro 3 to 5 files. You can also search a community library of fan-made charts without leaving the game. Download only what you have the right to use.</p>
+            <p>It opens DTXMania charts, MIDI files and Guitar Pro 3 to 5 files, or a zip of DTXMania charts dropped onto the window. You can also search a community library of fan-made charts without leaving the game. Download only what you have the right to use.</p>
+          </div>
+        </article>
+        <article class="wrap flip">
+          <figure class="shot">
+            <img src={media("editor.webp")} width="1280" height="720" loading="lazy" alt="The chart editor: a row for each drum, with two bars of a rock beat" />
+          </figure>
+          <div>
+            <h2>Make your own charts</h2>
+            <p>Play along and the game writes down what you hit, snapped to the beat, with soft hits kept as ghost notes. Then add, remove or fix notes in the editor and listen back.</p>
           </div>
         </article>
       </section>
@@ -159,7 +169,9 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   .features{background:#fff;color:var(--ink);padding-block:40px 64px}
   article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:52px}
   article :global(.clip){box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
-  .flip :global(.clip){order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
+  .shot{margin:0;border:8px solid var(--ink);background:var(--ink)}
+  .shot img{width:100%;aspect-ratio:16/9}
+  .flip :global(.clip),.flip .shot{order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
   .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
   article p{margin-top:20px;max-width:44ch}
   .setup{padding-block:76px}
@@ -187,9 +199,9 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
     .hero .wrap,article,.flip,dl,.download .wrap{grid-template-columns:minmax(0,1fr)}
     .hero .wrap{gap:36px;padding-block:36px 48px}
     article{gap:36px;padding-block:32px}
-    .flip :global(.clip){order:0}
+    .flip :global(.clip),.flip .shot{order:0}
     article :global(.clip){box-shadow:10px 10px 0 var(--orange)}
-    .flip :global(.clip){box-shadow:-10px 10px 0 var(--yellow)}
+    .flip :global(.clip),.flip .shot{box-shadow:-10px 10px 0 var(--yellow)}
     .download .wrap>div{padding-bottom:0}
     .download img{width:min(100%,460px);margin-inline:auto}
   }
