@@ -75,16 +75,27 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
             <h2>Loop the hard part</h2>
             <p>Slow a song to half speed without changing its pitch and repeat the bars you keep missing. The speed trainer brings the tempo back up as you play them cleanly. Wait mode stops the music until you hit the note you missed.</p>
             <p>Your best full run is kept: play the song again to see how far ahead of it or behind it you are, or watch it back.</p>
+            <p>Every run is remembered, so the weak spots come from all your plays. Not ready for one drum yet? Let the game play it while you play the rest.</p>
           </div>
         </article>
         <article class="wrap">
+          <figure class="shot">
+            <img src={media("drills.webp")} width="1280" height="720" loading="lazy" alt="The warm-ups screen: drills ticked on the left, and on the right two sticks playing a paradiddle" />
+          </figure>
+          <div>
+            <h2>Warm up like a drummer</h2>
+            <p>Tick the rudiments, grooves, fills and kick patterns you want, pick a tempo and play them back to back. Each note says right or left hand, and you can go round again faster.</p>
+            <p>Today’s practice picks three drills for the drums you’ve been missing.</p>
+          </div>
+        </article>
+        <article class="wrap flip">
           <Clip src={media("songs.mp4")} poster={media("songs.webp")} label="the song list, browsed with the drumstick, searched, and a song started" />
           <div>
             <h2>Bring your own songs</h2>
             <p>It opens DTXMania charts, MIDI files and Guitar Pro 3 to 5 files, or a zip of DTXMania charts dropped onto the window. You can also search a community library of fan-made charts without leaving the game. Download only what you have the right to use.</p>
           </div>
         </article>
-        <article class="wrap flip">
+        <article class="wrap">
           <figure class="shot">
             <img src={media("editor.webp")} width="1280" height="720" loading="lazy" alt="The chart editor: a row for each drum, with two bars of a rock beat" />
           </figure>
@@ -103,6 +114,25 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
             <div><dt>Or just a keyboard</dt><dd>Every drum has a key, and the game plays the drum sounds for you.</dd></div>
             <div><dt>A minute to calibrate</dt><dd>Hit any pad along with a click and the game cancels out the delay in your setup.</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <section class="more lights">
+        <div class="wrap">
+          <h2>Also in the game</h2>
+          <dl>
+            <div><dt>Put it in your videos</dt><dd>Save a run as an overlay to lay over footage of you playing. It needs FFmpeg.</dd></div>
+            <div><dt>Stay behind the kit</dt><dd>Choose songs and drills by hitting the pads, and mark the songs you love as favourites.</dd></div>
+            <div><dt>Know when there’s more</dt><dd>The game tells you when a new version is out. You can turn that off.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="news" id="news" hidden>
+        <div class="wrap">
+          <h2>New in version <span id="news-version"></span></h2>
+          <ul id="news-list"></ul>
+          <p><a id="news-link" href={RELEASES}>Full release notes</a></p>
         </div>
       </section>
 
@@ -168,13 +198,16 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   .trailer video{width:100%;aspect-ratio:16/9;margin-top:32px;background:#000;border:8px solid #fff}
   .features{background:#fff;color:var(--ink);padding-block:40px 64px}
   article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:52px}
-  article :global(.clip){box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
+  article :global(.clip),article:not(.flip) .shot{box-shadow:16px 16px 0 var(--orange);rotate:-2deg}
   .shot{margin:0;border:8px solid var(--ink);background:var(--ink)}
   .shot img{width:100%;aspect-ratio:16/9}
   .flip :global(.clip),.flip .shot{order:2;rotate:2deg;box-shadow:-16px 16px 0 var(--yellow)}
   .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
   article p{margin-top:20px;max-width:44ch}
-  .setup{padding-block:76px}
+  .setup,.more{padding-block:76px}
+  .news{background:var(--night);padding-block:64px}
+  .news ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;border:0;margin-block:28px}
+  .news :global(li){display:block;border:0;border-left:8px solid var(--orange);padding:4px 0 4px 18px}
   dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:36px 0 0}
   dl div{background:var(--navy);border-top:8px solid var(--yellow);padding:22px 26px 28px}
   dt{font:italic 900 1.6rem/1.1 Kanit,Impact,sans-serif}
@@ -196,7 +229,7 @@ const og = Astro.site ? new URL(`${base}og.jpg`, Astro.site).href : undefined;
   footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
   footer a{padding-block:8px}
   @media(max-width:900px){
-    .hero .wrap,article,.flip,dl,.download .wrap{grid-template-columns:minmax(0,1fr)}
+    .hero .wrap,article,.flip,dl,.news ul,.download .wrap{grid-template-columns:minmax(0,1fr)}
     .hero .wrap{gap:36px;padding-block:36px 48px}
     article{gap:36px;padding-block:32px}
     .flip :global(.clip),.flip .shot{order:0}
